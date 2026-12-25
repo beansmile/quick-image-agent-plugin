@@ -61,7 +61,8 @@ Prompt 来源选择：
 
 - `model`、`mode`：使用当前配置允许的组合与默认值。先根据用户意图确定模式，再验证模型是否支持；用户指定的模型不支持目标模式时，展示兼容模型并询问，不静默切换。
 - `prompt`：`omni_reference` 和 `first_last_frame` 必填；`storyboard` 不传全局 `prompt`。
-- `aspect_ratio`、`duration_seconds`、`resolution`、`generate_audio`：使用当前配置允许的值与默认值。`storyboard` 的 `duration_seconds` 是各镜头 `duration` 之和，报价、确认和提交复用这个计算值。
+- `aspect_ratio`：必填且无默认值，必须传入当前配置 `aspect_ratios` 中的合法值；用户未指定时列出可选比例询问用户，不得自行假设或沿用旧默认比例。
+- `duration_seconds`、`resolution`、`generate_audio`：使用当前配置允许的值与默认值。`storyboard` 的 `duration_seconds` 是各镜头 `duration` 之和，报价、确认和提交复用这个计算值。
 - `reference_asset_ids`：只用于 `omni_reference` 和 `first_last_frame`，并按下面的模式规则组织。
 - `storyboard`：只用于 `storyboard` 模式；其他模式不得传入。
 
