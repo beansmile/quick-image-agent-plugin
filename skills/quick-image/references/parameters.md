@@ -25,12 +25,12 @@
 
 - `input_asset_ids`：图片素材，必填。
 - `custom_prompt` / `style_preset_id`：二选一。
-- `additional_prompt`：使用预设时可选。
+- `additional_prompt`：可选，可与 `custom_prompt` 或 `style_preset_id` 叠加。
 - `model`、`output_count`、`aspect_ratio`、`resolution`：使用当前配置允许的值与默认值。
 
 Prompt 来源选择：
 
-- 用户直接描述穿搭、风格或场景时，只传 `custom_prompt`，不展示模板列表，也不主动提及模板。
+- 用户直接描述穿搭、风格或场景时，只传 `custom_prompt`，不展示模板列表，也不主动提及模板；有额外要求时放入 `additional_prompt`。
 - 用户明确选择 `get_generation_config` 返回的搭配模板时，只传 `style_preset_id`；额外要求放入 `additional_prompt`。
 - 用户只说“搭配出图”但没有描述风格、也没有选择预设时，按“模板展示与回复解析”列出搭配模板，并以同等显著的方式说明可以直接描述想要的效果；不替用户选择。
 
@@ -45,11 +45,11 @@ Prompt 来源选择：
 
 Prompt 来源选择：
 
-- 只有人物原图、没有单独姿势参考图，且用户描述了目标姿势：只传 `custom_prompt`，人物图只放入 `person_asset_ids`，不展示模板列表，也不主动提及模板。
+- 只有人物原图、没有单独姿势参考图，且用户描述了目标姿势：只传 `custom_prompt`，人物图只放入 `person_asset_ids`，不展示模板列表，也不主动提及模板；有补充要求时放入 `additional_prompt`。
 - 只有人物原图，但用户只说“换姿”而没有描述目标姿势：按“模板展示与回复解析”列出换姿模板，并以同等显著的方式说明可以直接描述目标姿势，描述即按自定义提示词处理。不得把人物原图同时作为姿势参考图。
 - 用户明确选择 `get_generation_config` 返回的换姿模板：只传 `photo_type_preset_id`。
 - 用户明确提供另一张图片作为姿势参考：人物原图放入 `person_asset_ids`，参考图只传 `pose_reference_asset_id`。
-- 用户在预设或参考图基础上补充要求：补充内容传 `additional_prompt`。
+- 用户在自定义提示词、预设或参考图基础上补充要求：补充内容传 `additional_prompt`。
 - 多张图片的角色不明确时先询问；不得默认最后一张是参考图。
 
 ## 高清 `upscale`
